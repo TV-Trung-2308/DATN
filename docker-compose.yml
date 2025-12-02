@@ -1,0 +1,26 @@
+services:
+    hachisa-php:
+        container_name: hachisa-php
+        build:
+            context: .
+            dockerfile: php.dockerfile
+        networks:
+            - hachisa_network
+        volumes:
+            - ./:/var/www/html
+        user: "${UID}:${GID}" # ID mặc định của linux
+
+    hachisa-nginx:
+        container_name: hachisa-nginx
+        image: nginx:latest
+        ports:
+            - "58082:80"
+        volumes:
+            - ./:/var/www/html
+            - ./default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - hachisa_network
+
+networks:
+    hachisa_network:
+        driver: bridge
